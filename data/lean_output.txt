@@ -1,0 +1,7 @@
+'Distortion.square' depends on axioms: [propext, Quot.sound]
+'Distortion.at_mean' depends on axioms: [propext, Quot.sound]
+'Distortion.off_mean' depends on axioms: [propext, Quot.sound]
+'Distortion.tail_step' depends on axioms: [propext, Quot.sound]
+'Distortion.D_halving' depends on axioms: [propext, Quot.sound]
+'Distortion.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Distortion.permutation_strict' depends on axioms: [propext, Quot.sound]

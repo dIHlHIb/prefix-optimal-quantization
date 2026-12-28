@@ -1,0 +1,11 @@
+459 permutation instances
+924 total
+924 matching costs, multiplicities, and counts with singleton prefix
+47 instances with both types of optima
+Verified all 924 rows including 47 threshold ties.
+prefix/tail 49/100 cost 2072/2235 optima 2 isolated 0
+prefix/tail 1/2 cost 14/15 optima 4 isolated 2
+prefix/tail 51/100 cost 14/15 optima 2 isolated 2
+prefix/tail 2/3 2/3 cost 14/15 optima 4 isolated 2
+prefix/tail 1 1/2 cost 14/15 optima 6 isolated 2
+OK: all checks pass.
