@@ -1,7 +1,7 @@
 /-
 Exact squared-error calculations, with denominators cleared.
-Integer masses cover rational masses after rescaling. Real centers,
-existence, interval partitions and the join argument are treated in PROOF.md.
+Integer masses cover rational masses after rescaling. The independent
+ordered-field development starts in Statement.lean and ends in Results.lean.
 -/
 namespace Distortion
 

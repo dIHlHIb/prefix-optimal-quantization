@@ -1,3 +1,4 @@
+Checking Distortion.lean
 'Distortion.square' depends on axioms: [propext, Quot.sound]
 'Distortion.at_mean' depends on axioms: [propext, Quot.sound]
 'Distortion.off_mean' depends on axioms: [propext, Quot.sound]
@@ -5,3 +6,36 @@
 'Distortion.D_halving' depends on axioms: [propext, Quot.sound]
 'Distortion.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Distortion.permutation_strict' depends on axioms: [propext, Quot.sound]
+Checking Statement.lean
+Checking Arithmetic.lean
+Checking Blocks.lean
+Checking Short.lean
+Checking Tail.lean
+Checking Existence.lean
+Checking Threshold.lean
+'Prefix.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Centers.lean
+'Prefix.square' depends on axioms: [propext]
+'Prefix.putSquare' depends on axioms: [propext]
+'Prefix.bestCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.conjecture15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moments.lean
+'Prefix.finiteExact' depends on axioms: [propext, Quot.sound]
+'Prefix.moments' depends on axioms: [propext]
+'Prefix.lastExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rationals.lean
+'Prefix.Rational.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.Rational.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.Rational.infiniteCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Nearest.lean
+Checking Voronoi.lean
+Checking Transfer.lean
+'Prefix.reduceCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.toCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.toAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.nearestConjecture15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Results.lean
+'Prefix.thresholdAndCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.rationalThresholdAndCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.rationalNearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+All Lean checks passed.

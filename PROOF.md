@@ -129,7 +129,61 @@ center assumption. They start with at least m−3 singletons, giving
 ℓ+m−3=n−3 fixed centers in all. With total mass one, V_n=D=(8/3)2^(−n),
 so the quantization dimension lim 2 log n/(−log V_n) is zero.
 
+## How the Lean induction works
+
+The proof in [Threshold.lean](lean/Threshold.lean) removes one site at a
+time from the left. Suppose a cell starts with masses p,q and contains
+at least two sites. After removing p the remaining block has mass M ≥ q
+and its mean lies at distance y ≥ 1 from the removed site. Completing
+the square shows that the cost decreases by
+
+    pM y²/(p+M) ≥ pq/(p+q).
+
+This gives a short induction on the prefix length. When the first site
+is a singleton, removing it leaves m unchanged. Otherwise the number
+of cells stays the same and the remaining prefix is shorter by one.
+The new tail parameter is m+1, so the isolation cost is D/2. Every
+remaining price is at least H ≥ D/2 and in particular at least D/4.
+The induction hypothesis therefore gives a lower bound of D/2 on the
+remaining cost. Adding the removed price gives at least D, strictly
+more when H > D/2. This accounts for every number of joins. The
+construction at a minimum-price pair gives the other direction.
+
+For a pure tail the same argument works by induction on the number
+of cells and then on the first block length. At a join the removed
+price is w/3 and the suffix still has m cells, now starting at w/2.
+For m ≥ 3 this gives at least w/3 + D/2 ≥ D. For m ≥ 4 the price
+alone is at least D and the suffix costs strictly more than zero.
+The two-cell base case uses the checked short-block costs and the
+fact that truncating a block cannot increase its minimized cost.
+
+The formal existence proof also works when H < D/2. A first cell
+containing four pure-tail sites already costs at least 97w/60, more
+than the isolated construction. Hence only finitely many first cuts
+need consideration. Minimize over their suffixes by induction on
+the number of cells, using the pure-tail solution when the prefix runs out.
+
+The infinite sum has a direct certificate in [Moments.lean](lean/Moments.lean).
+At relative center x write R(w,x) = 4w + 2w(x−1)². Expanding gives
+R(w,x) = wx² + R(w/2,x−1). The first two terms A of the series satisfy
+A ≥ w/3 and A ≥ (w/2)(x−1)², hence R ≤ 16A. If a bound on all partial
+sums fell short of R by a positive gap g, the same gap would remain
+after removing two terms from both R and the bound. Each successive
+pair would then consume at least g/16. The Archimedean property rules
+this out. Thus R is the least upper bound of the partial sums.
+
+For the nearest-center result, [Nearest.lean](lean/Nearest.lean)
+allows arbitrary assignments on each finite prefix. With centers x < y
+the first center is at least as close at a site a when 2a ≤ x+y.
+Past the midpoint it can be discarded. Iterating this observation
+gives consecutive cells at no extra cost and may skip unused centers.
+Splitting off the first site of the infinite cell strictly improves
+any solution using fewer than n centers. In the other direction,
+the strictly ordered means of any partition realize its cost under
+that assignment and hence give an upper bound for nearest assignment.
+[Transfer.lean](lean/Transfer.lean) combines these directions.
+
 ## Checks
 
-Run `bash check.sh` from the repository root. See the [README](README.md)
-for the test grids, the Lean command and the scope of the arithmetic proof.
+Run `bash check-lean.sh` for the formal proof and `bash check.sh` for the
+independent finite tests. See the [README](README.md) for scope and setup.

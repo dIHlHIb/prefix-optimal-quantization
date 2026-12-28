@@ -77,22 +77,64 @@ See `data/check_output.txt` for the run.
 
 ## Lean 4.19.0
 
+With plain Lean 4.19.0 on `PATH`, run the full formal check from the repository root.
+
 ```sh
-lean -j1 lean/Distortion.lean
+bash check-lean.sh
 ```
 
-The file uses plain Lean. It clears denominators to prove the two-site
-square identity, equality at the mean and strictness away from it.
-For positive rational weights one may first multiply by a common denominator.
-It also verifies the scaled tail recurrence step and its ties, the halving
-identity, the comparison of a single merge with isolation, and the strict
-price bound for the permutation family. The reported dependencies in
-`data/lean_output.txt` are standard Lean axioms (`propext`, `Quot.sound`,
-`Classical.choice`).
+This rebuilds every module in order with one worker, treats warnings as errors,
+and prints the axiom dependencies. It writes compiled files to `.lean-build/`.
+The checked output is in [data/lean_output.txt](data/lean_output.txt).
+Only standard Lean axioms occur (`propext`, `Classical.choice`, `Quot.sound`).
+The Python tests above are independent of the Lean proof.
 
-The [proof in prose](PROOF.md) handles real centers, existence, the infinite
-moments, the derivation of the block prices, and the argument covering all
-partitions. The finite tests and Lean arithmetic cover parts of that proof.
+### Formal statements
+
+Start at [Statement.lean](lean/Statement.lean) for the definitions of
+`ExactThreshold` and `Conjecture15`, and [Nearest.lean](lean/Nearest.lean)
+for the unrestricted objective. All theorem names below are in `Prefix`.
+
+* [exactThreshold](lean/Threshold.lean) proves the entire table for every
+  positive prefix and tail weight, including the existence of minimizers
+  in all three cases. A list of natural numbers encodes all finite lengths
+  minus one. The remaining cell always extends to infinity. The minimum
+  defining H includes the boundary pair.
+* [thresholdAndCenters](lean/Results.lean) supplies H and proves the
+  correspondence with strictly increasing tuples of distinct centers.
+  Every optimal partition has such a realization. Every optimal tuple
+  attains the same cost on an optimal partition into exactly n cells.
+* [nearestConjecture15](lean/Transfer.lean) proves existence and the first
+  n−3 fixed centers for every optimal tuple, with the weights specified
+  by `List.Perm`. The proof applies the strict row and then the
+  [forced tail singletons](lean/Tail.lean).
+* [finiteExact, moments and lastExact](lean/Moments.lean) verify the
+  squared-error sums. The infinite cost is the least upper bound of
+  the partial sums. The translated tail has raw moments 2w, 2w, 6w.
+  [square and putSquare](lean/Blocks.lean) verify the mean calculation
+  at an arbitrary center.
+
+The algebra uses the explicit ordered-field laws in `Scalar`. The
+infinite-sum interpretation and the nearest-center reduction also use
+the Archimedean property. [Rationals.lean](lean/Rationals.lean) constructs
+the rationals from integer fractions and proves both interfaces.
+`rationalThresholdAndCenters` and `rationalNearest` have no field or
+analysis assumptions left. The real-number reading specializes the
+general theorems to the usual Archimedean ordered field of reals.
+The repository does not construct the real numbers.
+
+`Within` bounds every finite prefix cost, allowing an independent choice
+of center at each site. For a finite tuple this is equivalent to bounding
+the sum of the nearest squared distances, since the finite choices can
+all be minimized separately. The [interval reduction](lean/Voronoi.lean)
+proves a cut exists at each midpoint and allows unused centers. Strict
+improvement by splitting the last cell rules them out at optimality.
+
+[PROOF.md](PROOF.md) explains the mathematics and the shorter induction
+used in Lean. The classification of both optimal tail shapes, the
+normalization to a probability distribution and the dimension limit
+are left in prose. The earlier [Distortion.lean](lean/Distortion.lean)
+integer checks are retained separately.
 
 ## Related work
 
