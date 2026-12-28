@@ -58,4 +58,4 @@ for l in range(1,4):
     for p in product([F(i,8) for i in (1,2,4,8,16)],repeat=l):
         for m in (3,4,5):rows.append(check(p,m,False))
 print(len(rows),'total')
-Path(__file__).with_suffix('.log').write_text(''.join(rows))
+Path(__file__).with_suffix('.txt').write_text(''.join(rows))
